@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_hb_receiving_pdf">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <div class="page" style="padding: 0; font-family: Arial, sans-serif;">
+
+                <!-- ═══════════════════ TITLE BANNER ═══════════════════ -->
+                <table style="width: 100%; background-color: #1F4E79; margin-bottom: 0; border-collapse: collapse;">
+                    <tr>
+                        <!-- Left: Icon + Title -->
+                        <td style="padding: 12px 16px; vertical-align: middle; width: 70%;">
+                            <table style="border-collapse: collapse;">
+                                <tr>
+                                    <!-- SVG Icon Circle -->
+                                    <td style="vertical-align: middle; padding-right: 14px;"><div style="background-color: rgba(255,255,255,0.18); border-radius: 50%; width: 52px; height: 52px; min-width: 52px; min-height: 52px; text-align: center; line-height: 52px; padding: 0; overflow: hidden; display: inline-block;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="26" height="26" fill="#FFFFFF" style="vertical-align: middle; margin-top: 13px;">
+                                                <path d="M280 64h40c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128C0 92.7 28.7 64 64 64h40 9.6C121 27.5 153.3 0 192 0s71 27.5 78.4 64H280zM64 112c-8.8 0-16 7.2-16 16V448c0 8.8 7.2 16 16 16H320c8.8 0 16-7.2 16-16V128c0-8.8-7.2-16-16-16H304v16c0 17.7-14.3 32-32 32H112c-17.7 0-32-14.3-32-32V112H64zm128-48a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"/>
+                                            </svg>
+                                        </div>
+                                    </td>
+                                    <!-- Title Text -->
+                                    <td style="vertical-align: middle;">
+                                        <div style="color: #FFFFFF; font-weight: bold; font-size: 22px; line-height: 1.2;">
+                                            RECEIVING REPORT
+                                        </div>
+                                        <div style="color: #BFD7ED; font-size: 11px; margin-top: 3px;">
+                                            <t t-esc="o.name"/> - Receipt Date:
+                                            <t t-if="o.date_done">
+                                                <t t-esc="o.date_done.strftime('%d %b %Y')"/>
+                                            </t>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <!-- Right: Container Badge + Doc No -->
+                        <td style="padding: 12px 16px; vertical-align: middle; text-align: right; width: 30%;">
+                            <t t-if="o.hb_report_container_type == 'refrigerated'">
+                                <div style="color: #FFFFFF; font-size: 10px; font-weight: bold; margin-bottom: 6px;">
+                                    * REFRIGERATED CONTAINER
+                                </div>
+                            </t>
+                            <t t-if="o.hb_report_container_type == 'normal'">
+                                <div style="color: #FFFFFF; font-size: 10px; font-weight: bold; margin-bottom: 6px;">
+                                    NORMAL CONTAINER
+                                </div>
+                            </t>
+                            <div style="color: #BFD7ED; font-size: 10px;">
+                                Doc No. <t t-esc="o.name"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ═══════════════════ HEADER INFO — 6 COLUMNS ═══════════════════ -->
+                <table style="width: 100%; border-collapse: collapse; background-color: #F0F4F8; border: 1px solid #D0DCE8; margin-bottom: 14px; font-size: 12px;">
+                    <tr>
+                        <td style="padding: 8px 12px; border-right: 1px solid #D0DCE8; width: 16%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">PRODUCER</div>
+                            <div style="font-weight: bold; font-size: 11px;"><t t-esc="o.hb_report_producer_id.name or '-'"/></div>
+                        </td>
+                        <td style="padding: 8px 12px; border-right: 1px solid #D0DCE8; width: 16%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">CONSIGNEE</div>
+                            <div style="font-weight: bold; font-size: 11px;"><t t-esc="o.hb_report_consignee_id.name or '-'"/></div>
+                        </td>
+                        <td style="padding: 8px 12px; border-right: 1px solid #D0DCE8; width: 16%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">CARRIER</div>
+                            <div style="font-weight: bold; font-size: 11px;"><t t-esc="o.hb_report_carrier_id.name or '-'"/></div>
+                        </td>
+                        <td style="padding: 8px 12px; border-right: 1px solid #D0DCE8; width: 16%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">PORT OF LANDING</div>
+                            <div style="font-weight: bold; font-size: 11px;"><t t-esc="o.hb_report_port_landing or '-'"/></div>
+                        </td>
+                        <td style="padding: 8px 12px; border-right: 1px solid #D0DCE8; width: 16%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">PORT OF DISCHARGE</div>
+                            <div style="font-weight: bold; font-size: 11px;"><t t-esc="o.hb_report_port_discharge or '-'"/></div>
+                        </td>
+                        <td style="padding: 8px 12px; width: 20%;">
+                            <div style="font-size: 8px; color: #1F4E79; font-weight: bold; text-transform: uppercase; margin-bottom: 3px;">CONTAINERS</div>
+                            <div style="font-weight: bold; font-size: 11px;">
+                                <t t-esc="o.hb_report_container_20ft"/> x 20ft
+                                <t t-esc="o.hb_report_container_40ft"/> x 40ft
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- ═══════════════════ LINES TABLE ═══════════════════ -->
+                <table class="table table-sm table-bordered" style="font-size: 12px; width: 100%;">
+                    <thead>
+                        <tr style="background-color: #1F4E79; color: white;">
+                            <th class="text-center" style="width:3%; vertical-align: middle;" rowspan="2">#</th>
+                            <th style="width:15%; vertical-align: middle;" rowspan="2">Product</th>
+                            <th class="text-center" style="width:6%; vertical-align: middle;" rowspan="2">Packing</th>
+                            <th class="text-center" colspan="2">Invoice</th>
+                            <th class="text-center" colspan="2">Arrived</th>
+                            <th class="text-center" style="width:5%; vertical-align: middle;" rowspan="2">Samples</th>
+                            <th class="text-center" colspan="2">Extra / Short</th>
+                            <th class="text-center" colspan="2">Med. Ctn</th>
+                            <th class="text-center" colspan="2">Damaged</th>
+                            <th class="text-center" colspan="2">CA</th>
+                            <th class="text-center" style="width:6%; vertical-align: middle;" rowspan="2">Expiry</th>
+                        </tr>
+                        <tr style="background-color: #2E6DA4; color: white;">
+                            <th class="text-center" style="width:5%;">Box</th>
+                            <th class="text-center" style="width:5%;">Pcs</th>
+                            <th class="text-center" style="width:5%;">Box</th>
+                            <th class="text-center" style="width:5%;">Pcs</th>
+                            <th class="text-center" style="width:5%;">Ctn</th>
+                            <th class="text-center" style="width:4%;">Pc</th>
+                            <th class="text-center" style="width:5%;">Ctn</th>
+                            <th class="text-center" style="width:4%;">Pc</th>
+                            <th class="text-center" style="width:5%;">Ctn</th>
+                            <th class="text-center" style="width:4%;">Pc</th>
+                            <th class="text-center" style="width:5%;">Ctn</th>
+                            <th class="text-center" style="width:4%;">Pc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="seq" t-value="1"/>
+                        <t t-foreach="o.hb_report_line_ids.sorted('sequence')" t-as="line">
+                            <tr>
+                                <td class="text-center"><t t-esc="seq"/><t t-set="seq" t-value="seq + 1"/></td>
+                                <td>
+                                    <strong><span t-field="line.product_id"/></strong>
+                                    <t t-if="line.description and line.description != line.product_id.name">
+                                        <br/><small class="text-muted" t-esc="line.description"/>
+                                    </t>
+                                </td>
+                                <td class="text-center"><t t-esc="line.packing or '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.invoice_qty_boxes if line.invoice_qty_boxes else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.0f' % line.invoice_qty_pieces if line.invoice_qty_pieces else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.arrived_qty_boxes if line.arrived_qty_boxes else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.0f' % line.arrived_qty_pieces if line.arrived_qty_pieces else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.samples_qty if line.samples_qty else '-'"/></td>
+                                <td class="text-center" style="font-weight: bold;"
+                                    t-attf-style="font-weight:bold; color: {{ 'green' if line.extra_short_type == 'extra' else ('red' if line.extra_short_type == 'short' else 'inherit') }}">
+                                    <t t-esc="'%.2f' % line.extra_short if line.extra_short else '-'"/>
+                                </td>
+                                <td class="text-center"
+                                    t-attf-style="font-weight:bold; color: {{ 'green' if line.extra_short_type == 'extra' else ('red' if line.extra_short_type == 'short' else 'inherit') }}">
+                                    <t t-if="line.extra_short_type == 'extra'">E</t>
+                                    <t t-elif="line.extra_short_type == 'short'">S</t>
+                                    <t t-else="">-</t>
+                                </td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.medical_analysis_cartons if line.medical_analysis_cartons else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.0f' % line.medical_analysis_pieces if line.medical_analysis_pieces else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.damage_cartons if line.damage_cartons else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.0f' % line.damage_pieces if line.damage_pieces else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.2f' % line.clear_agent_cartons if line.clear_agent_cartons else '-'"/></td>
+                                <td class="text-center"><t t-esc="'%.0f' % line.clear_agent_pieces if line.clear_agent_pieces else '-'"/></td>
+                                <td class="text-center">
+                                    <t t-if="line.expiry_date">
+                                        <span style="background-color: #FFF3CD; padding: 1px 4px; border-radius: 3px; font-weight: bold;">
+                                            <t t-esc="line.expiry_date"/>
+                                        </span>
+                                    </t>
+                                    <t t-else="">-</t>
+                                </td>
+                            </tr>
+                        </t>
+                        <!-- Totals row -->
+                        <t t-set="lines" t-value="o.hb_report_line_ids"/>
+                        <tr style="background-color: #EBF0FA; font-weight: bold;">
+                            <td colspan="3" style="text-align: right; font-weight: bold;">Totals</td>
+                            <td class="text-center"><t t-esc="'%.2f' % sum(lines.mapped('invoice_qty_boxes'))"/></td>
+                            <td class="text-center"><t t-esc="'%.0f' % sum(lines.mapped('invoice_qty_pieces'))"/></td>
+                            <td class="text-center"><t t-esc="'%.2f' % sum(lines.mapped('arrived_qty_boxes'))"/></td>
+                            <td class="text-center"><t t-esc="'%.0f' % sum(lines.mapped('arrived_qty_pieces'))"/></td>
+                            <td class="text-center"><t t-esc="'%.2f' % sum(lines.mapped('samples_qty'))"/></td>
+                            <td colspan="9"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- ═══════════════════ SIGNATURE AREA ═══════════════════ -->
+                <table style="width: 100%; margin-top: 50px; border-collapse: collapse; font-size: 11px;">
+                    <tr>
+                        <td style="width: 33%; text-align: center; padding: 0 20px;">
+                            <div style="border-top: 1px solid #555; padding-top: 6px; color: #444;">
+                                Receiver Signature
+                            </div>
+                        </td>
+                        <td style="width: 33%; text-align: center; padding: 0 20px;">
+                            <div style="border-top: 1px solid #555; padding-top: 6px; color: #444;">
+                                Warehouse Manager
+                            </div>
+                        </td>
+                        <td style="width: 33%; text-align: center; padding: 0 20px;">
+                            <div style="border-top: 1px solid #555; padding-top: 6px; color: #444;">
+                                Quality Control
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+        </t>
+    </t>
+</template>
+</odoo>

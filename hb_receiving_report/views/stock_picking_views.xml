@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ── Product Template: add packing + manufacturer fields ── -->
+    <record id="view_product_template_hb_fields" model="ir.ui.view">
+        <field name="name">product.template.hb.receiving</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='uom_po_id']" position="after">
+                <field name="manufacturer_id" options="{'no_create': False}"/>
+                <field name="packing" placeholder="e.g. 4x30x2"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Stock Picking: Logistic Information tab ── -->
+    <record id="view_picking_form_hb_logistic" model="ir.ui.view">
+        <field name="name">stock.picking.form.hb.logistic</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Logistic Information"
+                      name="hb_logistic_info"
+                      invisible="picking_type_code != 'incoming'">
+
+                    <!-- ── Report header ── -->
+                    <group string="Report Header">
+                        <group>
+                            <field name="hb_report_producer_id"
+                                   options="{'no_create': False}"
+                                   placeholder="Select Producer..."/>
+                            <field name="hb_report_consignee_id"
+                                   options="{'no_create': False}"/>
+                            <field name="hb_report_carrier_id"
+                                   options="{'no_create': False}"
+                                   placeholder="Select Carrier..."/>
+                        </group>
+                        <group>
+                            <field name="hb_report_port_landing" placeholder="e.g. Alexandria"/>
+                            <field name="hb_report_port_discharge" placeholder="e.g. Port Said"/>
+                            <field name="hb_report_container_type"/>
+                        </group>
+                        <group>
+                            <field name="hb_report_container_20ft"/>
+                            <field name="hb_report_container_40ft"/>
+                        </group>
+                    </group>
+
+                    <!-- ── Toolbar ── -->
+                    <div class="mb-2 text-end">
+                        <button name="action_populate_receiving_lines"
+                                type="object"
+                                string="Auto-populate Lines from Receipt"
+                                class="btn btn-secondary"
+                                invisible="state != 'done'"
+                                confirm="This will add lines from all validated moves (existing lines are kept). Continue?"/>
+                        <button name="action_print_receiving_pdf"
+                                type="object"
+                                string="Print PDF"
+                                class="btn btn-primary ms-2"
+                                invisible="state != 'done'"/>
+                        <button name="action_print_receiving_xlsx"
+                                type="object"
+                                string="Export XLSX"
+                                class="btn btn-secondary ms-2"
+                                invisible="state != 'done'"/>
+                    </div>
+                    <hr/>
+
+                    <!-- ── Receiving report lines ── -->
+                    <field name="hb_report_line_ids"
+                           context="{'default_picking_id': id}">
+                        <tree decoration-success="extra_short_type == 'extra'"
+                              decoration-danger="extra_short_type == 'short'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="description" optional="show"/>
+                            <field name="packing" optional="show" readonly="1"/>
+                            <field name="invoice_qty_boxes" optional="show"/>
+                            <field name="invoice_qty_pieces" optional="show"/>
+                            <field name="arrived_qty_boxes"/>
+                            <field name="arrived_qty_pieces" optional="show"/>
+                            <field name="samples_qty" optional="show"/>
+                            <field name="extra_short" readonly="1"/>
+                            <field name="extra_short_type" readonly="1" widget="badge"
+                                   decoration-success="extra_short_type == 'extra'"
+                                   decoration-danger="extra_short_type == 'short'"
+                                   decoration-muted="extra_short_type == 'none'"/>
+                            <field name="medical_analysis_cartons" optional="hide"/>
+                            <field name="medical_analysis_pieces" optional="hide"/>
+                            <field name="damage_cartons" optional="show"/>
+                            <field name="damage_pieces" optional="show"/>
+                            <field name="clear_agent_cartons" optional="hide"/>
+                            <field name="clear_agent_pieces" optional="hide"/>
+                            <field name="expiry_date" optional="show"/>
+                            <field name="manufacturer_date" optional="hide"/>
+                        </tree>
+                        <form string="Receiving Line">
+                            <!-- ── Product Information ── -->
+                            <group string="Product Information">
+                                <field name="product_id" options="{'no_create': True}"/>
+                                <field name="description"/>
+                                <field name="packing" readonly="1"/>
+                            </group>
+
+                            <!-- ── Quantities ── -->
+                            <group>
+                                <group string="Invoice Quantities">
+                                    <field name="invoice_qty_boxes"/>
+                                    <field name="invoice_qty_pieces"/>
+                                </group>
+                                <group string="Arrived Quantities">
+                                    <field name="arrived_qty_boxes"/>
+                                    <field name="arrived_qty_pieces"/>
+                                    <field name="samples_qty"/>
+                                </group>
+                            </group>
+
+                            <!-- ── Discrepancy Summary &amp; Dates ── -->
+                            <group>
+                                <group string="Discrepancy Summary">
+                                    <field name="extra_short" readonly="1"/>
+                                    <field name="extra_short_type" readonly="1" widget="badge"
+                                           decoration-success="extra_short_type == 'extra'"
+                                           decoration-danger="extra_short_type == 'short'"
+                                           decoration-muted="extra_short_type == 'none'"/>
+                                </group>
+                                <group string="Dates">
+                                    <field name="expiry_date"/>
+                                    <field name="manufacturer_date"/>
+                                </group>
+                            </group>
+
+                            <!-- ── Discrepancy Details ── -->
+                            <group string="Discrepancy Details">
+                                <group string="Medical Analysis">
+                                    <field name="medical_analysis_cartons"/>
+                                    <field name="medical_analysis_pieces"/>
+                                </group>
+                                <group string="Damage">
+                                    <field name="damage_cartons"/>
+                                    <field name="damage_pieces"/>
+                                </group>
+                                <group string="Clear Agent">
+                                    <field name="clear_agent_cartons"/>
+                                    <field name="clear_agent_pieces"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

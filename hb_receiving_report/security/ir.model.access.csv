@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_manufacturer_user,product.manufacturer user,model_product_manufacturer,stock.group_stock_user,1,1,1,0
+access_product_manufacturer_manager,product.manufacturer manager,model_product_manufacturer,stock.group_stock_manager,1,1,1,1
+access_hb_carrier_user,hb.carrier user,model_hb_carrier,stock.group_stock_user,1,1,1,0
+access_hb_carrier_manager,hb.carrier manager,model_hb_carrier,stock.group_stock_manager,1,1,1,1
+access_hb_receiving_report_line_user,hb.receiving.report.line user,model_hb_receiving_report_line,stock.group_stock_user,1,1,1,1
+access_hb_receiving_report_line_manager,hb.receiving.report.line manager,model_hb_receiving_report_line,stock.group_stock_manager,1,1,1,1

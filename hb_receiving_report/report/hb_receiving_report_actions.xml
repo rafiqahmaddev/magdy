@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="paperformat_hb_landscape" model="report.paperformat">
+            <field name="name">A4 Landscape - HB</field>
+            <field name="default">False</field>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="header_line">False</field>
+            <field name="header_spacing">3</field>
+        </record>
+
+        <record id="action_report_hb_receiving_pdf" model="ir.actions.report">
+            <field name="name">Receiving Report</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hb_receiving_report.report_hb_receiving_pdf</field>
+            <field name="report_file">hb_receiving_report.report_hb_receiving_pdf</field>
+            <field name="print_report_name">'Receiving Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="hb_receiving_report.paperformat_hb_landscape"/>
+        </record>
+
+    </data>
+</odoo>
